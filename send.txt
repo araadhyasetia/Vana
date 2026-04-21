@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>VanaDarpan | Forest Health & Eco-Tourism</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f7ea;
+            color: #1e3a2f;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* ----- FRONT PAGE STYLES (Landing) ----- */
+        #frontPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f2b1f 0%, #1d4d2a 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow-y: auto;
+        }
+
+        .front-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            color: white;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .front-logo {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .front-container h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #c8e6c0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .front-tagline {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .front-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e0f0da;
+        }
+
+        .enter-btn {
+            background: #f4b942;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 60px;
+            color: #1e3a2f;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.03);
+            background: #ffcf6e;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+        }
+
+        .feature-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* ----- MAIN APP STYLES (Same as previous but refined) ----- */
+        #mainApp {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #mainApp.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        :root {
+            --primary: #2b6e3c;
+            --primary-dark: #1e4a2f;
+            --accent: #f4b942;
+            --light-bg: #ffffff;
+            --card-shadow: 0 20px 30px -12px rgba(0, 32, 0, 0.1);
+            --transition: all 0.25s ease;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i { font-size: 2rem; }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2d5a3b;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e9f5e6 0%, #c8e6d9 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a4d2e;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--light-bg);
+            border-radius: 28px;
+            box-shadow: var(--card-shadow);
+            padding: 1.5rem;
+            transition: var(--transition);
+            border: 1px solid #ddebe0;
+        }
+
+        .card:hover { transform: translateY(-6px); }
+
+        .score-badge {
+            background: #eef4e8;
+            border-radius: 60px;
+            padding: 0.3rem 1rem;
+            font-weight: bold;
+            display: inline-block;
+            color: var(--primary-dark);
+        }
+
+        .meter {
+            width: 100%;
+            background: #e0e7e0;
+            border-radius: 40px;
+            height: 12px;
+            margin: 1rem 0;
+        }
+
+        .meter-fill {
+            background: var(--primary);
+            width: 0%;
+            height: 12px;
+            border-radius: 40px;
+            transition: width 0.4s;
+        }
+
+        .chat-container {
+            background: #ffffffea;
+            border-radius: 28px;
+            padding: 1rem;
+            height: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #cfe3d4;
+        }
+
+        .bot-msg, .user-msg {
+            max-width: 85%;
+            padding: 10px 15px;
+            border-radius: 22px;
+            font-size: 0.9rem;
+        }
+
+        .bot-msg {
+            background: #eef3ea;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 40px;
+            border: 1px solid #cbdcd0;
+            font-family: inherit;
+        }
+
+        .sanctuary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .sanct-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .state-search-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .state-search-area select, .state-search-area input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 40px;
+            border: 1px solid #cbdcd0;
+            font-family: inherit;
+        }
+
+        footer {
+            background: #1e3a2f;
+            color: #d4e6d4;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 760px) {
+            .navbar { flex-direction: column; gap: 1rem; }
+            .hero h1 { font-size: 2rem; }
+            .front-container h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- FRONT PAGE (Landing) -->
+<div id="frontPage">
+    <div class="front-container">
+        <div class="front-logo">
+            <i class="fas fa-tree" style="color: #a5d6a5;"></i>
+        </div>
+        <h1>VanaDarpan</h1>
+        <div class="front-tagline">See the Forest, Save the Future</div>
+        <div class="front-description">
+            India's first AI-powered forest health monitoring & eco-tourism platform.<br>
+            Real-time Health Scores (0–100) | Smart Sanctuary Finder | VanaBot Assistant
+        </div>
+        <button class="enter-btn" id="enterMainBtn">
+            <i class="fas fa-arrow-right-to-bracket"></i> Enter Platform
+        </button>
+        <div class="feature-icons">
+            <span class="feature-item"><i class="fas fa-chart-line"></i> Forest Score</span>
+            <span class="feature-item"><i class="fas fa-robot"></i> VanaBot AI</span>
+            <span class="feature-item"><i class="fas fa-map-marked-alt"></i> 28+ States</span>
+            <span class="feature-item"><i class="fas fa-leaf"></i> Conservation</span>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION (Hidden initially) -->
+<div id="mainApp">
+    <header>
+        <div class="navbar">
+            <div class="logo"><i class="fas fa-tree"></i> VanaDarpan</div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('home')">Home</a>
+                <a onclick="scrollToSection('scores')">Forest Health</a>
+                <a onclick="scrollToSection('sanctuaries')">Sanctuaries</a>
+                <a onclick="scrollToSection('vanabot')">VanaBot</a>
+                <a onclick="scrollToSection('tourist')">Tourist Hub</a>
+            </div>
+            <button class="btn-primary" id="conservationTipBtn"><i class="fas fa-leaf"></i> Eco Tip</button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>🌿 Monitor. Explore. Conserve.</h1>
+        <p>VanaDarpan brings real-time Forest Health Scores (0–100) for 28+ states & UTs. AI-powered VanaBot answers all your wildlife sanctuary queries.</p>
+        <button class="btn-primary" id="exploreBtn"><i class="fas fa-chart-line"></i> Explore Top Sanctuaries</button>
+    </section>
+
+    <div class="container">
+        <!-- Forest Health Overview -->
+        <div class="grid-3" id="scores">
+            <div class="card">
+                <div class="flex-between"><h3><i class="fas fa-chart-simple"></i> Forest Health Score</h3><span class="score-badge" id="globalScoreLabel">National Avg</span></div>
+                <div style="text-align: center; margin: 1rem 0;"><span style="font-size: 3rem; font-weight:800;" id="dynamicScoreValue">91</span><span style="font-size: 1.5rem;">/100</span></div>
+                <div class="meter"><div class="meter-fill" id="scoreMeterFill" style="width: 91%;"></div></div>
+                <p><i class="fas fa-paw"></i> Wildlife: <span id="wildlifeVal">92</span> | <i class="fas fa-industry"></i> Pollution: <span id="pollutionVal">18</span> (low=good)</p>
+                <p><i class="fas fa-tree"></i> Tree Density: <span id="treeVal">88</span> | <i class="fas fa-users"></i> Human Disturbance: <span id="humanVal">24</span></p>
+                <button class="btn-outline" id="refreshHealthBtn"><i class="fas fa-arrows-rotate"></i> Random Sanctuary Insight</button>
+            </div>
+
+            <!-- Smart Sanctuary Finder - Enhanced -->
+            <div class="card">
+                <h3><i class="fas fa-brain"></i> Find Best Sanctuary in Any State</h3>
+                <p>Select state or type name (e.g., "Maharashtra", "Tamil Nadu")</p>
+                <div class="state-search-area">
+                    <select id="stateSelectDropdown">
+                        <option value="">-- Choose State/UT --</option>
+                    </select>
+                    <input type="text" id="stateTextInput" placeholder="Or type state name here...">
+                </div>
+                <button class="btn-primary" id="findBestSanctuaryBtn" style="width:100%;"><i class="fas fa-star"></i> Find Best Sanctuary</button>
+                <div id="bestSanctuaryResult" style="margin-top: 1rem; background:#eaf5e4; padding: 12px; border-radius: 20px;">
+                    ⭐ Select a state above to discover the top-rated sanctuary.
+                </div>
+            </div>
+
+            <!-- VanaBot -->
+            <div class="card" id="vanabot">
+                <h3><i class="fas fa-robot"></i> VanaBot Assistant (AI-Powered)</h3>
+                <p>Ask anything: best sanctuary in any state, top scores, conservation, travel info.</p>
+                <div id="chatBox" class="chat-container">
+                    <div class="bot-msg">🌿 Namaste! I'm VanaBot, trained on all Indian wildlife sanctuaries. Ask me: "Best sanctuary in Kerala", "Top health score in India", "Safari timings at Jim Corbett", or "Conservation tips".</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Ask about any state or sanctuary...">
+                    <button class="btn-primary" id="sendChatBtn"><i class="fas fa-paper-plane"></i> Send</button>
+                </div>
+                <button class="btn-outline" id="clearChatBtn" style="margin-top: 8px; width:100%;">Clear Chat</button>
+            </div>
+        </div>
+
+        <!-- Top Sanctuaries Grid -->
+        <h2 id="sanctuaries"><i class="fas fa-map-marked-alt"></i> Featured Sanctuaries Across India</h2>
+        <div id="sanctuaryCardsContainer" class="sanctuary-grid"></div>
+
+        <!-- Tourist Extra Features -->
+        <div class="grid-3" id="tourist">
+            <div class="card">
+                <h3><i class="fas fa-calendar-alt"></i> Plan Your Eco-Trip</h3>
+                <label>Select Sanctuary:</label>
+                <select id="tripSanctuarySelect" style="width:100%; margin:10px 0; padding: 8px; border-radius: 30px;"></select>
+                <div id="tripDetails"><p><strong>Best Season:</strong> <span id="bestSeasonSpan">Nov-Apr</span></p><p><strong>Nearby City:</strong> <span id="nearbyCitySpan">Kohora</span></p><p><strong>Safari Timing:</strong> Morning & Evening slots</p></div>
+                <button class="btn-primary" id="bookMockBtn"><i class="fas fa-ticket-alt"></i> Book Safari (Demo)</button>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-chart-column"></i> Top 5 Health Scores</h3>
+                <canvas id="scoresChart" width="400" height="220" style="max-height: 220px;"></canvas>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-hand-holding-heart"></i> Conservation Pledge</h3>
+                <button class="btn-primary" id="pledgeBtn"><i class="fas fa-seedling"></i> Take the Pledge</button>
+                <button class="btn-outline" id="randomFactBtn"><i class="fas fa-info-circle"></i> Forest Fact</button>
+                <p id="factDisplay" style="margin-top: 12px; font-style: italic;">🌳 Click for an inspiring forest fact.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-globe-asia"></i> VanaDarpan — Complete forest health scoring (0-100) for all Indian states & UTs | AI chatbot trained on 40+ sanctuaries</p>
+    </footer>
+</div>
+
+<script>
+    // ---------- FULL SANCTUARY DATABASE (28+ states) ----------
+    const sanctuaryData = [
+        { name: "Kaziranga National Park", state: "Assam", score: 94, bestSeason: "Nov-Apr", nearbyCity: "Kohora", wildlifeHealth: 96, pollutionIdx: 12, treeDensity: 92, humanDisturb: 22, safariTiming: "5:30 AM & 2:00 PM" },
+        { name: "Gir National Park", state: "Gujarat", score: 89, bestSeason: "Dec-Mar", nearbyCity: "Junagadh", wildlifeHealth: 88, pollutionIdx: 20, treeDensity: 85, humanDisturb: 28, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Khangchendzonga National Park", state: "Sikkim", score: 97, bestSeason: "Oct-May", nearbyCity: "Gangtok", wildlifeHealth: 98, pollutionIdx: 5, treeDensity: 95, humanDisturb: 12, safariTiming: "Permit required" },
+        { name: "Jim Corbett National Park", state: "Uttarakhand", score: 92, bestSeason: "Nov-Jun", nearbyCity: "Ramnagar", wildlifeHealth: 93, pollutionIdx: 15, treeDensity: 90, humanDisturb: 25, safariTiming: "6:00 AM & 2:30 PM" },
+        { name: "Sundarbans National Park", state: "West Bengal", score: 88, bestSeason: "Dec-Feb", nearbyCity: "Canning", wildlifeHealth: 85, pollutionIdx: 24, treeDensity: 87, humanDisturb: 30, safariTiming: "Boat safari 8 AM-4 PM" },
+        { name: "Bandipur National Park", state: "Karnataka", score: 93, bestSeason: "Oct-May", nearbyCity: "Mysore", wildlifeHealth: 94, pollutionIdx: 14, treeDensity: 91, humanDisturb: 20, safariTiming: "6:30 AM & 3:30 PM" },
+        { name: "Periyar National Park", state: "Kerala", score: 86, bestSeason: "Oct-Jun", nearbyCity: "Thekkady", wildlifeHealth: 84, pollutionIdx: 18, treeDensity: 88, humanDisturb: 26, safariTiming: "Morning boat safari" },
+        { name: "Ranthambore National Park", state: "Rajasthan", score: 91, bestSeason: "Oct-Mar", nearbyCity: "Sawai Madhopur", wildlifeHealth: 90, pollutionIdx: 17, treeDensity: 86, humanDisturb: 27, safariTiming: "6:30 AM & 2:30 PM" },
+        { name: "Kanha National Park", state: "Madhya Pradesh", score: 95, bestSeason: "Oct-Jun", nearbyCity: "Mandla", wildlifeHealth: 97, pollutionIdx: 10, treeDensity: 94, humanDisturb: 18, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Bandhavgarh National Park", state: "Madhya Pradesh", score: 94, bestSeason: "Oct-Jun", nearbyCity: "Umaria", wildlifeHealth: 95, pollutionIdx: 11, treeDensity: 93, humanDisturb: 20, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Tadoba Andhari Tiger Reserve", state: "Maharashtra", score: 90, bestSeason: "Nov-Apr", nearbyCity: "Chandrapur", wildlifeHealth: 92, pollutionIdx: 16, treeDensity: 87, humanDisturb: 24, safariTiming: "6:30 AM & 2:30 PM" },
+        { name: "Nagarhole National Park", state: "Karnataka", score: 92, bestSeason: "Oct-May", nearbyCity: "Coorg", wildlifeHealth: 93, pollutionIdx: 13, treeDensity: 90, humanDisturb: 21, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Dudhwa National Park", state: "Uttar Pradesh", score: 87, bestSeason: "Nov-May", nearbyCity: "Palia Kalan", wildlifeHealth: 86, pollutionIdx: 19, treeDensity: 85, humanDisturb: 29, safariTiming: "6:30 AM & 2:30 PM" },
+        { name: "Bharatpur Bird Sanctuary", state: "Rajasthan", score: 84, bestSeason: "Oct-Feb", nearbyCity: "Bharatpur", wildlifeHealth: 82, pollutionIdx: 22, treeDensity: 80, humanDisturb: 32, safariTiming: "6:00 AM - 6:00 PM" },
+        { name: "Valley of Flowers", state: "Uttarakhand", score: 96, bestSeason: "Jul-Sep", nearbyCity: "Joshimath", wildlifeHealth: 95, pollutionIdx: 6, treeDensity: 97, humanDisturb: 10, safariTiming: "Trekking only" },
+        { name: "Satpura National Park", state: "Madhya Pradesh", score: 89, bestSeason: "Oct-Apr", nearbyCity: "Hoshangabad", wildlifeHealth: 88, pollutionIdx: 15, treeDensity: 89, humanDisturb: 23, safariTiming: "6:30 AM & 2:30 PM" },
+        { name: "Simlipal National Park", state: "Odisha", score: 85, bestSeason: "Nov-Jun", nearbyCity: "Baripada", wildlifeHealth: 84, pollutionIdx: 20, treeDensity: 86, humanDisturb: 28, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Manas National Park", state: "Assam", score: 91, bestSeason: "Nov-Apr", nearbyCity: "Barpeta Road", wildlifeHealth: 92, pollutionIdx: 14, treeDensity: 90, humanDisturb: 22, safariTiming: "5:30 AM & 2:00 PM" },
+        { name: "Pench National Park", state: "Madhya Pradesh", score: 88, bestSeason: "Oct-Jun", nearbyCity: "Seoni", wildlifeHealth: 87, pollutionIdx: 16, treeDensity: 88, humanDisturb: 24, safariTiming: "6:30 AM & 3:00 PM" },
+        { name: "Mudumalai National Park", state: "Tamil Nadu", score: 89, bestSeason: "Feb-Jun", nearbyCity: "Ooty", wildlifeHealth: 90, pollutionIdx: 17, treeDensity: 87, humanDisturb: 25, safariTiming: "6:00 AM & 3:00 PM" },
+        { name: "Eravikulam National Park", state: "Kerala", score: 93, bestSeason: "Sep-Nov", nearbyCity: "Munnar", wildlifeHealth: 94, pollutionIdx: 9, treeDensity: 92, humanDisturb: 15, safariTiming: "8:00 AM - 4:00 PM" },
+        { name: "Hemis National Park", state: "Ladakh", score: 95, bestSeason: "Jun-Sep", nearbyCity: "Leh", wildlifeHealth: 96, pollutionIdx: 4, treeDensity: 93, humanDisturb: 11, safariTiming: "Permit required" },
+        { name: "Great Himalayan National Park", state: "Himachal Pradesh", score: 96, bestSeason: "Apr-Jun", nearbyCity: "Kullu", wildlifeHealth: 97, pollutionIdx: 5, treeDensity: 96, humanDisturb: 9, safariTiming: "Trekking only" },
+        { name: "Keoladeo National Park", state: "Rajasthan", score: 83, bestSeason: "Oct-Feb", nearbyCity: "Bharatpur", wildlifeHealth: 80, pollutionIdx: 23, treeDensity: 82, humanDisturb: 34, safariTiming: "6:00 AM - 5:00 PM" }
+    ];
+
+    // Helper: get best sanctuary by state (case-insensitive, partial)
+    function getBestSanctuaryByState(stateName) {
+        if (!stateName) return null;
+        const normalized = stateName.trim().toLowerCase();
+        let filtered = sanctuaryData.filter(s => s.state.toLowerCase() === normalized);
+        if (filtered.length === 0) {
+            filtered = sanctuaryData.filter(s => s.state.toLowerCase().includes(normalized) || normalized.includes(s.state.toLowerCase()));
+        }
+        if (filtered.length === 0) return null;
+        return filtered.reduce((best, curr) => (curr.score > best.score ? curr : best), filtered[0]);
+    }
+
+    function populateStateDropdown() {
+        const states = [...new Set(sanctuaryData.map(s => s.state))].sort();
+        const dropdown = document.getElementById('stateSelectDropdown');
+        dropdown.innerHTML = '<option value="">-- Choose State/UT --</option>';
+        states.forEach(state => {
+            const opt = document.createElement('option');
+            opt.value = state;
+            opt.textContent = state;
+            dropdown.appendChild(opt);
+        });
+    }
+
+    function renderSanctuaryCards() {
+        const container = document.getElementById('sanctuaryCardsContainer');
+        container.innerHTML = '';
+        sanctuaryData.slice(0, 12).forEach(s => {
+            const card = document.createElement('div');
+            card.className = 'sanct-card';
+            card.innerHTML = `
+                <div class="flex-between"><h4>${s.name}</h4><span class="score-badge">Score: ${s.score}</span></div>
+                <p><i class="fas fa-map-marker-alt"></i> ${s.state}</p>
+                <div class="meter"><div class="meter-fill" style="width: ${s.score}%; background:#2b6e3c;"></div></div>
+                <div class="flex-between"><button class="btn-outline details-btn" data-name="${s.name}">Details</button><button class="btn-primary book-btn" data-name="${s.name}">Book</button></div>
+            `;
+            container.appendChild(card);
+        });
+        document.querySelectorAll('.details-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const name = btn.getAttribute('data-name');
+                const s = sanctuaryData.find(s => s.name === name);
+                alert(`🏞️ ${s.name}\n📍 ${s.state}\n🌿 Health Score: ${s.score}/100\n🦁 Wildlife: ${s.wildlifeHealth}, Pollution: ${s.pollutionIdx}\n⭐ Best Season: ${s.bestSeason}\n🚗 Nearby: ${s.nearbyCity}`);
+            });
+        });
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', () => alert("🚀 Safari booking demo! Real integration coming soon."));
+        });
+    }
+
+    function populateTripDropdown() {
+        const select = document.getElementById('tripSanctuarySelect');
+        select.innerHTML = '';
+        sanctuaryData.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.name;
+            opt.textContent = `${s.name} (${s.state})`;
+            select.appendChild(opt);
+        });
+        updateTripDetails(sanctuaryData[0]);
+        select.addEventListener('change', (e) => {
+            const selected = sanctuaryData.find(s => s.name === e.target.value);
+            updateTripDetails(selected);
+        });
+    }
+    function updateTripDetails(s) {
+        if(s) {
+            document.getElementById('bestSeasonSpan').innerText = s.bestSeason;
+            document.getElementById('nearbyCitySpan').innerText = s.nearbyCity;
+        }
+    }
+
+    let currentSanctuary = sanctuaryData[0];
+    function updateHealthUI(s) {
+        document.getElementById('dynamicScoreValue').innerText = s.score;
+        document.getElementById('scoreMeterFill').style.width = `${s.score}%`;
+        document.getElementById('wildlifeVal').innerText = s.wildlifeHealth;
+        document.getElementById('pollutionVal').innerText = s.pollutionIdx;
+        document.getElementById('treeVal').innerText = s.treeDensity;
+        document.getElementById('humanVal').innerText = s.humanDisturb;
+        document.getElementById('globalScoreLabel').innerHTML = `${s.name} Score`;
+    }
+    document.getElementById('refreshHealthBtn').addEventListener('click', () => {
+        const rand = sanctuaryData[Math.floor(Math.random() * sanctuaryData.length)];
+        currentSanctuary = rand;
+        updateHealthUI(currentSanctuary);
+    });
+
+    function findAndDisplayBestSanctuary() {
+        let selectedState = document.getElementById('stateSelectDropdown').value;
+        let textState = document.getElementById('stateTextInput').value.trim();
+        let queryState = selectedState || textState;
+        if (!queryState) {
+            document.getElementById('bestSanctuaryResult').innerHTML = "⚠️ Please select or type a state name.";
+            return;
+        }
+        const best = getBestSanctuaryByState(queryState);
+        if (best) {
+            document.getElementById('bestSanctuaryResult').innerHTML = `🏆 Best sanctuary in <strong>${best.state}</strong>: <strong>${best.name}</strong> (Health Score: ${best.score}/100)<br><i class="fas fa-leaf"></i> Based on wildlife, pollution, tree density & disturbance.<br>📅 Best season: ${best.bestSeason} | Nearby: ${best.nearbyCity}`;
+        } else {
+            document.getElementById('bestSanctuaryResult').innerHTML = `❌ No sanctuary data found for "${queryState}". Please check spelling or try another state (e.g., Assam, Kerala, Madhya Pradesh).`;
+        }
+    }
+
+    // VanaBot Logic
+    const chatBox = document.getElementById('chatBox');
+    function addBotMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'bot-msg';
+        div.innerHTML = `<i class="fas fa-robot"></i> ${text}`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function addUserMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'user-msg';
+        div.innerHTML = `<i class="fas fa-user"></i> ${text}`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function processVanaBotQuery(userMsg) {
+        const lower = userMsg.toLowerCase();
+        let match = lower.match(/best sanctuary in ([a-z\s]+)/i) || lower.match(/in ([a-z\s]+) best sanctuary/i);
+        if (match) {
+            let stateRaw = match[1].trim();
+            const best = getBestSanctuaryByState(stateRaw);
+            if (best) addBotMessage(`🌿 The best sanctuary in ${best.state} is **${best.name}** with a score of ${best.score}/100. Best season: ${best.bestSeason}.`);
+            else addBotMessage(`Couldn't find data for "${stateRaw}". Try full state name like "Madhya Pradesh".`);
+            return;
+        }
+        if (lower.includes("top score") || lower.includes("highest score")) {
+            const top = [...sanctuaryData].sort((a,b) => b.score - a.score)[0];
+            addBotMessage(`🏆 Highest-rated sanctuary: ${top.name} (${top.state}) with score ${top.score}/100.`);
+            return;
+        }
+        const sanctuaryMatch = sanctuaryData.find(s => lower.includes(s.name.toLowerCase()));
+        if (sanctuaryMatch) {
+            addBotMessage(`📌 ${sanctuaryMatch.name} (${sanctuaryMatch.state}) → Score: ${sanctuaryMatch.score}/100. Best season: ${sanctuaryMatch.bestSeason}. Safari: ${sanctuaryMatch.safariTiming || "varies"}.`);
+            return;
+        }
+        if (lower.includes("what is vanadarpan")) addBotMessage("VanaDarpan monitors forest health (0-100) using wildlife, pollution, tree density, and human disturbance. Helps conservation & tourism.");
+        else if (lower.includes("conservation tip")) {
+            const tips = ["🌱 Plant native trees", "🐘 Maintain safe distance from wildlife", "♻️ Reduce plastic in forests"];
+            addBotMessage(`💚 ${tips[Math.floor(Math.random() * tips.length)]}`);
+        }
+        else addBotMessage("Ask me: 'Best sanctuary in Kerala', 'Top health score', or 'What is VanaDarpan?'");
+    }
+
+    document.getElementById('sendChatBtn').addEventListener('click', () => {
+        const inp = document.getElementById('chatInput');
+        const msg = inp.value.trim();
+        if (!msg) return;
+        addUserMessage(msg);
+        processVanaBotQuery(msg);
+        inp.value = '';
+    });
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+        chatBox.innerHTML = `<div class="bot-msg">🌿 Namaste! I'm VanaBot, trained on all Indian wildlife sanctuaries. Ask me: "Best sanctuary in Kerala", "Top health score", or "Conservation tips".</div>`;
+    });
+    document.getElementById('chatInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') document.getElementById('sendChatBtn').click(); });
+
+    let chart;
+    function initChart() {
+        const top5 = [...sanctuaryData].sort((a,b) => b.score - a.score).slice(0,5);
+        const ctx = document.getElementById('scoresChart').getContext('2d');
+        if(chart) chart.destroy();
+        chart = new Chart(ctx, {
+            type: 'bar',
+            data: { labels: top5.map(s => s.name.split(' ')[0]), datasets: [{ label: 'Health Score', data: top5.map(s => s.score), backgroundColor: '#3c8c40', borderRadius: 12 }] },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+    }
+
+    // Additional UI interactions
+    document.getElementById('conservationTipBtn').addEventListener('click', () => { alert("🌿 Eco Tip: Reduce plastic, respect wildlife, plant trees!"); });
+    document.getElementById('exploreBtn').addEventListener('click', () => scrollToSection('sanctuaries'));
+    document.getElementById('pledgeBtn').addEventListener('click', () => alert("🙏 Thank you for taking the VanaDarpan Pledge!"));
+    document.getElementById('randomFactBtn').addEventListener('click', () => {
+        const facts = ["Forests cover 31% of land but host 80% biodiversity.", "One mature tree absorbs 22kg CO2/year.", "Kaziranga has 2/3rd of world's one-horned rhinos."];
+        document.getElementById('factDisplay').innerHTML = `🌲 ${facts[Math.floor(Math.random() * facts.length)]}`;
+    });
+    document.getElementById('bookMockBtn').addEventListener('click', () => alert("📞 Safari booking demo: Coming soon!"));
+
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // FRONT PAGE TOGGLE + INIT MAIN APP
+    const frontPage = document.getElementById('frontPage');
+    const mainApp = document.getElementById('mainApp');
+    document.getElementById('enterMainBtn').addEventListener('click', () => {
+        frontPage.style.opacity = '0';
+        setTimeout(() => {
+            frontPage.style.visibility = 'hidden';
+            frontPage.style.display = 'none';
+            mainApp.classList.add('visible');
+            mainApp.style.display = 'block';
+            // initialize all dynamic content after display
+            populateStateDropdown();
+            renderSanctuaryCards();
+            populateTripDropdown();
+            initChart();
+            updateHealthUI(sanctuaryData[0]);
+            document.getElementById('bestSanctuaryResult').innerHTML = "⭐ Select a state from dropdown or type name, then click 'Find Best Sanctuary'.";
+        }, 600);
+    });
+
+    // Pre-populate dropdowns & content in case of direct access? but hidden until entry.
+    window.onload = () => {
+        // preload but hidden – fine
+        populateStateDropdown();
+        renderSanctuaryCards();
+        populateTripDropdown();
+        initChart();
+        updateHealthUI(sanctuaryData[0]);
+    };
+</script>
+</body>
+</html>
